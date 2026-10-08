@@ -5,6 +5,9 @@ import { Footer } from "@/components/footer"
 import { GalleryGrid, type GalleryItem } from "@/components/gallery-grid"
 import { client } from "@/sanity/lib/client"
 
+// Re-fetch from Sanity at most once a minute so new gallery items show up without a redeploy
+export const revalidate = 60
+
 async function getGalleryItems(): Promise<GalleryItem[]> {
   return client.fetch<GalleryItem[]>(`
     *[_type == "galleryItem"] | order(date desc) {

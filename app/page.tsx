@@ -8,6 +8,9 @@ import { StayConnected } from "@/components/stay-connected"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
 
+// FeaturedNewsletter pulls from Sanity — re-fetch at most once a minute so new updates show up without a redeploy
+export const revalidate = 60
+
 export default function Home() {
   return (
     <main className="min-h-screen">

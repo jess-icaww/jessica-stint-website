@@ -9,6 +9,9 @@ import { NewsletterForm } from "@/components/newsletter-form"
 import { Reveal } from "@/components/reveal"
 import { client } from "@/lib/sanity"
 
+// Re-fetch from Sanity at most once a minute so newly published updates show up without a redeploy
+export const revalidate = 60
+
 type Update = {
   id: string
   date: string
