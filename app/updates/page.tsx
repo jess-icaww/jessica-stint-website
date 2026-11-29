@@ -165,11 +165,11 @@ export default async function UpdatesPage() {
             </Reveal>
 
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-              {regularUpdates.map((update, i) => (
-                <Reveal key={update.id} className={i % 3 === 1 ? "sm:mt-8" : ""}>
+              {regularUpdates.map((update) => (
+                <Reveal key={update.id} className="h-full">
                   <Link
                     href={`/updates/${update.slug}`}
-                    className="group block overflow-hidden rounded-sm border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-xl"
+                    className="group flex h-full flex-col overflow-hidden rounded-sm border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-xl"
                   >
                     <div className="relative aspect-[16/11] overflow-hidden">
                       <Image
@@ -179,7 +179,7 @@ export default async function UpdatesPage() {
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
-                    <div className="flex flex-col gap-3 p-6">
+                    <div className="flex flex-1 flex-col gap-3 p-6">
                       <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
                         <CalendarDays className="h-3.5 w-3.5" />
                         <time>{formatDate(update.date)}</time>
@@ -192,7 +192,7 @@ export default async function UpdatesPage() {
                       <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3">
                         {update.excerpt}
                       </p>
-                      <span className="mt-1 inline-flex w-fit items-center gap-1.5 border-b border-transparent text-sm font-medium text-primary transition-colors group-hover:border-current">
+                      <span className="mt-auto inline-flex w-fit items-center gap-1.5 border-b border-transparent text-sm font-medium text-primary transition-colors group-hover:border-current">
                         Read more
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                       </span>
