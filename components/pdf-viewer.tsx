@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Document, Page, pdfjs } from "react-pdf"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import "react-pdf/dist/Page/AnnotationLayer.css"
 import "react-pdf/dist/Page/TextLayer.css"
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
+  "pdfjs-dist/legacy/build/pdf.worker.min.mjs",
   import.meta.url
 ).toString()
 
@@ -60,13 +60,30 @@ export function PdfViewer({ url }: { url: string }) {
         file={url}
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
         loading={
-          <div className="py-20 text-center text-sm text-muted-foreground">
-            Loading newsletter...
+          <div className="flex flex-col items-center gap-3 py-20 text-center text-sm text-muted-foreground">
+            <p>Loading newsletter...</p>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border-b border-transparent text-xs font-medium transition-colors hover:border-current hover:text-primary"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Taking a while? Open it directly
+            </a>
           </div>
         }
         error={
-          <div className="py-20 text-center text-sm text-destructive">
-            Couldn&apos;t load the newsletter PDF.
+          <div className="flex flex-col items-center gap-4 py-20 text-center">
+            <p className="text-sm text-muted-foreground">
+              The newsletter couldn&apos;t be displayed here.
+            </p>
+            <Button asChild>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="h-4 w-4" />
+                Open the newsletter
+              </a>
+            </Button>
           </div>
         }
         className="flex flex-col items-center gap-6"
